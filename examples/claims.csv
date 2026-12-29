@@ -1,0 +1,8 @@
+# Liens on the property, senior first. per_diem x days is added interest to the sale date.
+claimant,position,amount,per_diem,days
+County tax collector,0,"$6,480.00",,
+First mortgage (plaintiff),1,"$148,900.00",21.40,95
+HOA lien,2,"$4,250.00",,
+Second mortgage,3,"$38,000.00",6.10,95
+Judgment creditor A,4,"$9,000.00",,
+Judgment creditor B,4,"$6,000.00",,

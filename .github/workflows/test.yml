@@ -1,0 +1,24 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: node --test test/*.test.js
+      - run: |
+          set -e
+          node bin/surplus-calc.js examples/claims.csv --sale 240000 --costs 3500
+          node bin/surplus-calc.js examples/claims.csv --costs 3500
+          node bin/surplus-calc.js examples/claims.csv --sale 200000 --costs 3500 --csv
+          node bin/surplus-calc.js examples/claims.csv --sale 200000 --strict || test $? -eq 4

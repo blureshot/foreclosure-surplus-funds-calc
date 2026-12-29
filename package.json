@@ -1,0 +1,11 @@
+{
+  "name": "foreclosure-surplus-funds-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Foreclosure and sheriff sale proceeds waterfall: sale price minus costs paid down the liens by priority (equal priority pro rata, per diem interest), junior liens wiped out, surplus funds (excess proceeds) left for the former owner and the bid that clears each lien. Browser page and Node CLI, no dependencies.",
+  "license": "MIT",
+  "bin": { "surplus-calc": "bin/surplus-calc.js" },
+  "main": "src/surplus.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js", "start": "node bin/surplus-calc.js examples/claims.csv --sale 240000 --costs 3500" }
+}
